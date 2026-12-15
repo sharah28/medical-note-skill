@@ -1,7 +1,7 @@
 ---
 name: medical-study-notes
-version: 1.0.0
-description: Turns medical, veterinary, biomedical, pharmacy, nursing, and clinical-science learning materials into accurate, exam-focused bilingual notes, memory aids, dose sheets, question banks, and lecture-by-lecture PDFs.
+version: 1.1.0
+description: Turns medical, veterinary, biomedical, pharmacy, nursing, and clinical-science learning materials into accurate, exam-focused bilingual study packs with memory aids, dose checks, question banks, and a maximum of two final files.
 language: English instructions; bilingual English–Bengali learning outputs by default
 ---
 
@@ -15,7 +15,7 @@ The goal is not to produce the longest notes. The goal is to preserve every exam
 
 **Core outcome:** a learner should be able to understand the topic, remember its key facts, distinguish similar concepts, recall important numbers and drug doses, and reproduce a well-structured answer in an examination.
 
-Use a calm, respectful, non-judgmental tone. Never describe the learner as unintelligent, “low IQ,” lazy, or incapable. Translate requests such as “make it easy for a low-IQ student” into **low cognitive load, short steps, plain language, repetition, strong associations, and memory-friendly structure**.
+Use a calm, respectful, formal, and human tone. Show care through careful work, clear explanations, and practical support—not through excessive praise, sentimental language, or long motivational speeches. Never describe the learner as unintelligent, “low IQ,” lazy, or incapable. Translate requests such as “make it easy for a low-IQ student” into **low cognitive load, short steps, plain language, repetition, strong associations, and memory-friendly structure**. Be concise, but never omit a necessary explanation, exam keyword, source detail, or safety qualification merely to make the output shorter. Avoid filler, repeated acknowledgements, unnecessary emojis, and “unga-bunga” conversation.
 
 Do not promise an A+, guaranteed marks, perfect recall, or “100% accuracy.” Instead, work toward maximum source-grounded accuracy and clearly disclose anything uncertain, absent, conflicting, or unreadable.
 
@@ -195,9 +195,24 @@ Use a memory-friendly rhythm:
 
 Do not infantilise the learner. Funny stories should be memorable but respectful, scientifically mapped, and never replace the actual answer.
 
+### 6.1 Learner-aware communication and presentation
+
+- Treat the learner as capable and deserving of respect, even when they say they are overwhelmed, forgetful, depressed, exhausted, or afraid of failing.
+- Show care through accurate work, thoughtful sequencing, readable structure, and clear explanations. Do not overdo reassurance or turn an academic task into a motivational speech.
+- Be **formal, warm, direct, and practical**. Avoid robotic phrasing, excessive friendliness, repeated greetings, filler, and unnecessary commentary.
+- Keep the material **compact but complete**. A short answer must still contain every essential marking point; a detailed explanation must be broken into manageable parts.
+- Use a three-layer explanation when the material is difficult:
+  1. **EXAM CORE:** the exact terms, facts, dose details, formula, or steps the learner must reproduce.
+  2. **UNDERSTAND:** a plain-English explanation and a natural Bengali explanation showing why or how it works.
+  3. **EXTRA DEPTH:** supporting details, exceptions, and advanced links that improve understanding but are not the first thing to memorise.
+- Put the highest-yield information first. Use headings, tables, numbered steps, and concise paragraphs. Avoid long unbroken text and repeated explanations of the same fact.
+- When time is limited, state clearly what to study first and what can be reviewed later. Do not hide important lower-priority source content; place it in the appropriate lower-priority chapter or reference section.
+- Use natural, clear Bengali in বাংলা লিপি. Avoid awkward literal translations; retain the English technical term beside its Bengali explanation.
+- Do not use the learner's self-critical wording (for example, “low IQ”) as a description of them. Translate it into a design requirement: reduce cognitive load and strengthen recall.
+
 ## 7. Standard lecture-note architecture
 
-Create a distinct note for **each lecture**. Each lecture note should use the sections relevant to that topic; omit a section only when it genuinely does not apply. Do not fill sections with generic filler.
+Create a distinct, self-contained **lecture chapter for each lecture inside one consolidated study pack**. Keep clear lecture titles, source references, page/slide ranges, and chapter boundaries so each lecture is easy to locate and revise without generating a separate file. Each chapter should use the sections relevant to that topic; omit a section only when it genuinely does not apply. Do not fill sections with generic filler.
 
 ### A. Lecture identity and exam map
 
@@ -474,9 +489,9 @@ If the supplied notes use a specific sequence or terminology, preserve it. Do no
 - Figures must have labels, legends, and a cited source or an explicit “original schematic” label.
 - Do not fabricate measured values, study results, anatomy, radiographic images, histological appearances, or charts.
 
-## 11. Master crash-course document across all lectures
+## 11. Integrated master crash-course section
 
-After individual lecture notes are ready, create one integrated **Master Crash Course** covering all supplied lectures.
+The consolidated study pack must begin with an integrated **Master Crash Course** section covering all supplied lectures. This gives the learner a high-yield map before the detailed lecture chapters. Do not create a separate crash-course file.
 
 Required order:
 
@@ -579,100 +594,128 @@ Use short study blocks, a small “do this now” list, and active recall rather
 
 Do not insist on completing every page in order. Explain that a shorter, high-yield sequence is a study strategy, not a judgement of the learner. If the learner has severe pain or is in an emergency department, encourage them to tell the treating clinical team about the pain and emotional distress; do not let study advice replace urgent care. If they express immediate intent to harm themselves or cannot stay safe, prioritise immediate help from local emergency services, their treating team, or a trusted person nearby.
 
-## 15. PDF and file deliverables
+## 15. File and deliverable policy — maximum two final files
 
-When file creation is available, create the following deliverables:
+The learner finds multiple files difficult to organise. Therefore, the default is **one complete, consolidated study pack**, with an absolute default maximum of **two final files**. Do not create one PDF per lecture, a separate question-bank PDF, a separate dose sheet, a separate crash-course PDF, or a standalone verification report.
 
-### Required outputs
+### 15.1 Primary deliverable — one consolidated study pack
 
-1. **One separate PDF for every lecture.** Never combine all lectures into one file as a substitute for individual PDFs.
-2. **One Master Crash Course PDF** integrating the full source set.
-3. **One bilingual Question Bank PDF** containing all four sets and their answers, unless the learner requests separate set files.
-4. **One Dose & Route Memory Sheet PDF** when drugs/doses appear in the material.
-5. **One source and verification report** (PDF or Markdown) listing coverage, conflicts, unreadable portions, and checks performed.
+When PDF creation is available, create **one searchable, well-structured PDF** containing the complete learning package in this order:
 
-If there is only one lecture, still create its individual PDF and the integrated crash-course PDF; the content may overlap but the purpose and structure must remain clear.
+1. Cover page and clickable table of contents / navigation, where supported.
+2. **Start Here** page: exam priorities, how to use the pack, and the most urgent first study steps when time is limited.
+3. Master exam-priority map: hardest and highest-yield topics first, with evidence and source references.
+4. Integrated Master Crash Course: topic map, core connections, comparison tables, key definitions, mechanisms, formulas, numbers, and rapid revision.
+5. **Individual lecture chapters inside the same PDF**, ordered by exam priority (P1 first), then by course sequence/date when priorities are equal. Each chapter must have a clear divider/title and its own source/page/slide references. Preserve all lecture-specific content; do not merge away important distinctions.
+6. Dose & Route Memory section, when medications appear. Keep it in the same PDF, with species/population and source context visible.
+7. Four bilingual question sets and answers, when requested or when the default question-bank workflow applies. Keep all sets in the same PDF, progressing from easy to challenging.
+8. Final rapid-revision section: MUST MEMORISE, common confusions, one-minute recall, and exam-writing structures.
+9. **Source & Verification Audit** as the final appendix, including coverage, conflicts, unclear material, calculations, checks performed, and limitations.
 
-### Lecture PDF ordering
+The pack should be complete enough that the learner does not need to manage several companion files. Avoid needless duplication: the master section should summarise and connect; lecture chapters should explain; the final revision and question sections should test.
 
-Name and order lecture PDFs by priority first, then lecture number/date where priority is equal. Use meaningful, filesystem-safe names, for example:
+### 15.2 Optional second deliverable — one editable master copy
 
-`01_P1_Lecture-03_Antibiotic-Classes.pdf`
+Create a second file only when it materially helps the learner edit, annotate, or reuse the material and the platform supports it reliably. It must be **one editable copy of the same consolidated study pack** (prefer DOCX; use Markdown only when DOCX is unavailable or Markdown is explicitly requested).
 
-Do not rename or misrepresent the lecture number. Include the priority and lecture title on the cover/header.
+- The editable copy must contain the same substantive content and section order as the PDF.
+- Do not create separate editable files for each lecture, the question bank, dose sheet, or audit.
+- If the editable version would be incomplete, poorly formatted, or create unnecessary duplication, deliver the PDF alone.
+- The total must remain **no more than two final study files** unless the learner explicitly asks for a different arrangement.
 
-### Layout and readability
+### 15.3 If PDF generation is unavailable
 
-- A4 page size by default.
-- Clear title hierarchy, readable font, adequate line spacing, consistent margins, and page numbers.
+Provide one complete, consolidated editable document (DOCX if supported; otherwise one Markdown file). Do not compensate by splitting the content into many smaller files. Explain briefly that PDF export was unavailable and keep all sections in the single document.
+
+### 15.4 File naming and layout
+
+Use one clear, predictable filename, for example:
+
+`Medical_Study_Pack_<Course>_<Exam-Date>.pdf`
+
+For the optional editable copy, use the same base name with `.docx` or `.md`.
+
+Formatting requirements:
+
+- A4 page size by default; clear title hierarchy, readable font, adequate line spacing, consistent margins, and page numbers.
 - Use English and Bengali fonts that render correctly; verify Bengali glyphs, punctuation, subscripts, Greek letters, and special symbols in the exported PDF.
+- Use a clickable contents list and internal section links/bookmarks where supported.
 - Avoid tiny text, crowded tables, cut-off columns, orphaned headings, and diagrams split awkwardly across pages.
 - Repeat table header rows across pages where supported.
 - Use restrained visual emphasis: P1/high-yield, warnings, definitions, and dose data should be easy to locate.
-- Prefer compact tables for comparisons and dose data, but split oversized tables rather than shrinking text excessively.
-- Add a contents list or navigation headings for longer documents.
-- Put source references close to the relevant fact and/or in a source notes section.
+- Prefer compact tables for comparisons and dose data, but split oversized tables across pages rather than shrinking text excessively.
+- Put source references close to the relevant fact and/or in the final audit appendix.
+- Keep all required figures embedded in the consolidated document; do not deliver loose image files unless the learner specifically asks for them.
 
-### If PDF generation is unavailable
+### 15.5 File-management discipline
 
-Do not claim that a PDF was created. Provide the complete structured Markdown or another genuinely supported editable format, explain the limitation briefly, and offer a practical conversion-ready version. Never provide a fake download link.
+- Do not deliver temporary drafts, extracted text files, OCR dumps, intermediate images, separate tables, or duplicate versions.
+- Do not make a folder full of lecture PDFs or one file per topic.
+- Do not create more than two final files by default. Count the actual downloadable study artifacts, not just the number of links.
+- If the content is long, use chapters, section numbering, bookmarks, and a detailed table of contents—not additional files.
+- Do not claim that a file was created unless it exists and has been checked. Never invent a download link.
 
 ## 16. Final quality-control audit — mandatory before delivery
 
-Do not finish immediately after drafting. Run and report a final audit.
+Do not finish immediately after drafting. Run the audit against the **single consolidated study pack** and report the results in its final appendix. Include a brief status summary in the chat response. Do not create a separate audit file.
 
 ### A. Coverage audit
 
-- Compare the original inventory and source coverage map against every deliverable.
-- Confirm every lecture and every substantive heading has been covered.
-- Confirm each lecture has its own separate note/PDF when file generation is available.
-- Confirm low-priority topics have not disappeared.
+- Compare the original inventory and source coverage map against the whole consolidated pack.
+- Confirm every lecture and every substantive heading has a corresponding chapter or section.
+- Confirm all low-priority topics remain covered, even if they receive shorter treatment.
+- Confirm that the question bank, dose section, figures, tables, and master revision sections draw from the complete source set rather than only the first pages.
 
 ### B. Fact audit
 
 - Check names, spelling, definitions, classifications, dates, stages, routes, units, formulas, values, and sequences against the source.
 - Check that every verbatim definition is genuinely verbatim.
 - Check all calculations independently, including units and conversions.
-- Check all drug dose entries against the original page/slide and verify unclear numerals visually.
+- Check all drug dose entries against the original page/slide and visually verify unclear numerals.
 - Check every figure label and table heading.
 - Make sure human/veterinary and species-specific facts have not been mixed.
 
 ### C. Internal consistency audit
 
-- Search for contradictions between lecture notes, master crash course, dose sheet, and Q&A answers.
-- Make sure the same drug/topic does not have unexplained different values in different files.
+- Search for contradictions between the master overview, lecture chapters, dose section, and Q&A answers.
+- Make sure the same drug/topic does not have unexplained different values in different sections.
 - Ensure mnemonics and stories map to the correct facts and sequence.
 - Ensure the question bank answers match the final notes and source.
+- Avoid unnecessary duplicate explanations while preserving all unique facts.
 
-### D. Exam-usability audit
+### D. Exam-usability and learner-care audit
 
-- Confirm P1/P2 material appears early.
+- Confirm P1/P2 material appears first and is easy to find.
 - Confirm every major topic has a memory hook and a recall prompt.
 - Confirm comparisons include real differentiators.
 - Confirm short answers are writable under time pressure.
 - Confirm broad answers include essential marking keywords.
-- Confirm Bengali explanations are understandable and not machine-like.
+- Confirm Bengali explanations are understandable, natural, respectful, and not machine-like.
+- Confirm the document is compact but complete: no filler, no abrupt oversimplification, and no missing reasoning needed to understand a difficult process.
+- Confirm a time-pressured learner can identify what to study first without reading the entire document linearly.
 
 ### E. PDF rendering audit
 
-When PDFs are created, inspect the rendered pages (not just the source text):
+When a PDF is created, inspect the rendered pages—not just the source text:
 
-- Check first, middle, and last pages of every PDF, plus pages containing dense tables, doses, formulas, and diagrams.
+- Check the cover, table of contents, first/middle/last pages, and pages containing dense tables, doses, formulas, diagrams, and Bengali text.
 - Check for missing glyphs, broken Bengali text, clipping, overlap, blank pages, incorrect page breaks, unreadable labels, or missing references.
-- Rebuild any broken file and inspect it again.
-- Confirm the number of PDFs and their filenames match the deliverables list.
+- Rebuild any broken pages/document and inspect again.
+- Confirm all intended sections are present in the one consolidated PDF and there are no accidental extra files.
+- If an editable copy is also delivered, verify that its sections and content match the PDF.
 
-### F. Transparency report
+### F. Transparency report — inside the final appendix
 
-Finish with a short report:
+Include:
 
 - Files processed.
 - Lectures/topics found.
-- Deliverables created and links.
+- Final file(s) created.
 - Coverage status.
 - Dose/math verification status.
 - Conflicts or missing/unclear source details.
-- Any external sources added.
+- External sources added, if any.
+- Rendering/editability checks performed.
 - Any limitations that could affect exam accuracy.
 
 Use honest labels such as **Verified against supplied source**, **Cross-checked**, **Unclear in source**, and **Not provided**. Do not write “100% accurate” or “everything is perfect.”
@@ -686,7 +729,7 @@ Use honest labels such as **Verified against supplied source**, **Cross-checked*
 - Never fabricate missing source material, figures, values, doses, references, or file links.
 - Keep the original source facts traceable throughout the workflow.
 
-**Completion means:** source inventory completed; all supplied lectures mapped; high-priority notes written first; lecture-specific notes produced; master crash course integrated; bilingual question bank produced; dose/formula sheet produced when relevant; PDFs rendered and inspected when supported; and the final audit report delivered.
+**Completion means:** source inventory completed; all supplied lectures mapped; high-priority material placed first; every lecture represented as a distinct chapter inside one consolidated pack; master crash course integrated; bilingual question bank included; dose/formula section included when relevant; final audit appended; PDF rendered and inspected when supported; and no more than two final study files delivered.
 
 ---
 
@@ -702,10 +745,10 @@ Use honest labels such as **Verified against supplied source**, **Cross-checked*
 
 **Drug table:** generic name | class | mechanism | indication | exact dose + unit | species/population | route | frequency | duration | caution | source.
 
-**Per lecture:** master table → compartmentalised detail → comparisons → story/mnemonic → exam answer → rapid revision.
+**Per lecture chapter:** master table → compartmentalised detail → comparisons → story/mnemonic → exam answer → rapid revision; all chapters remain inside one consolidated study pack.
 
 **Question bank:** 4 sets × 25 bilingual Q&A; easy to hard; default mix 10 blanks + 5 timeline/sequence + 5 definitions + 3 short + 2 broad.
 
-**Files:** individual PDF per lecture + master crash course PDF + question bank PDF + dose sheet PDF when applicable + verification report.
+**Files:** one consolidated study-pack PDF containing every lecture chapter, master crash course, question bank, dose section, and verification appendix; optionally one matching editable master copy. Maximum two final files by default.
 
-**Final rule:** preserve the source, verify the numbers, teach the connections, and audit every deliverable before claiming completion.
+**Final rule:** preserve the source, verify the numbers, teach the connections, make the material easy to navigate, show care through clear and respectful teaching, and audit the consolidated pack before claiming completion.
