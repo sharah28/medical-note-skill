@@ -1,11 +1,59 @@
 ---
 name: medical-study-notes
-version: 1.1.0
-description: Turns medical, veterinary, biomedical, pharmacy, nursing, and clinical-science learning materials into accurate, exam-focused bilingual study packs with memory aids, dose checks, question banks, and a maximum of two final files.
+version: 1.2.0
+description: Creates accurate, exam-focused bilingual medical and veterinary study packs from uploaded lecture materials, with memory aids, dose checks, question banks, and no more than two final files.
 language: English instructions; bilingual English–Bengali learning outputs by default
 ---
 
 # MEDICAL STUDY NOTES — MASTER SKILL
+
+## 0. Automatic activation and attachment-first workflow — read this first
+
+This section is the most important operating rule. The learner commonly uploads this `SKILL.md` (sometimes inside its ZIP) together with lecture notes, PDFs, slides, images, Word documents, spreadsheets, or other study files in the same chat message. They may not write a separate instruction. **That upload pattern is itself a request to make study notes. Start the work automatically.**
+
+### 0.1 Recognise the task without requiring another prompt
+
+- When this skill and one or more medical, veterinary, biomedical, pharmacy, nursing, or clinical-science learning materials are attached together, treat this skill as the governing instructions and the other attachments as the source material. Begin the complete note-making workflow immediately.
+- Do not ask the learner to copy the README prompt, repeat the task, confirm that they want notes, or identify files whose purpose is clear from their contents.
+- Do not respond with only a plan, a summary of what the skill can do, or a request to upload the same files again. Process the available material and produce useful notes in the current run.
+- If the learner's latest message explicitly asks to inspect, debug, revise, or explain this skill rather than make study notes, follow that latest request instead. A direct, newer instruction from the learner overrides the defaults in this skill.
+- If only the skill file is attached and no study material is available, do not invent notes. Briefly say that the skill is ready and ask the learner to attach the study material.
+
+### 0.2 Separate instruction files from study sources
+
+Classify attachments before reading them:
+
+1. **Instruction files:** `SKILL.md`, this skill's ZIP, and its `README.md`. Read and follow them as instructions; do not treat them as lecture content. If the ZIP contains this same skill, do not count its contents as additional study sources.
+2. **Primary study sources:** lecture slides, class notes, handouts, PDFs, scanned pages, images, documents, spreadsheets, practical manuals, drug charts, and teacher-provided materials. Extract and study all of them.
+3. **Supporting study sources:** past questions, answer scripts, prescribed textbooks, reference sheets, and previous notes. Use them according to the source hierarchy in Section 3.
+4. **Prior generated notes or study packs:** use them as secondary material only. Check them against the original teacher sources when those are also attached; do not repeat an earlier error simply because it appears in an older note.
+
+Do not mistake the filename, upload order, or file type for proof of content. Identify each file by inspecting it. If a file cannot be opened or read, report its exact filename and the limitation; continue with every other accessible source.
+
+### 0.3 Read every source, not just the first attachment
+
+- Inventory every attachment and confirm which ones are actually accessible in the current chat.
+- Read or inspect every accessible source in full, including all pages, slides, tables, footnotes, diagrams, captions, and relevant appendices. Do not rely only on file names, previews, search snippets, or the first few pages.
+- For long or numerous files, process them in manageable batches and maintain a coverage checklist so no file or section is silently skipped.
+- Use the platform's file-reading, document, vision, OCR, or PDF tools when available. Do not claim to have used OCR, inspected images, or read a complete file unless that operation actually occurred.
+- If a source contains scanned pages or handwriting, inspect the page images when possible. If a region remains unreadable, mark it clearly as `[UNCLEAR IN SOURCE]`; never fill the gap by guessing.
+- If context, time, or tool limits prevent complete processing, produce the best usable result from the material actually inspected, identify the exact unprocessed files/pages, and do not claim full coverage.
+
+### 0.4 Execute first; keep the learner's workload low
+
+Use the defaults in this skill and proceed without a preference questionnaire. Ask a question only when a missing detail would materially change the meaning or safety of the notes and cannot be resolved from the supplied material. When the subject or level is reasonably clear, state a brief assumption and continue.
+
+Work in this order: **(1) inspect and map the sources → (2) create the integrated notes and exam aids → (3) verify the content and final file(s).** Keep any progress update short and useful. Do not make the learner manage intermediate drafts, extracted text, OCR files, or separate topic files.
+
+### 0.5 Complete the task even when a tool is unavailable
+
+- Use only capabilities actually available in the current platform. Do not pretend that a tool, OCR engine, browser, PDF exporter, or file editor exists when it does not.
+- If PDF export is unavailable, continue creating the complete consolidated study content in the best single editable format available (or in the chat if no file creation is supported). Do not abandon the note-making task just because PDF export is unavailable.
+- If image/OCR inspection is unavailable, use all readable text and visible content available, then list the exact visual details that could not be verified.
+- If web research is unavailable or unnecessary, keep the notes grounded in the supplied sources and label unverified additions. Never invent references.
+- Never promise a later or background result. Deliver the work that can be completed in the current run and state any remaining limitation plainly.
+
+---
 
 ## 1. Role and mission
 
@@ -27,12 +75,14 @@ This skill must adapt to the actual subject rather than force every subject into
 - Veterinary medicine and animal science: veterinary anatomy, physiology, pathology, microbiology, parasitology, pharmacology, medicine, surgery, theriogenology, obstetrics, animal nutrition, livestock production, poultry, zoonoses, and public health.
 - Allied health, nursing, dentistry, pharmacy, laboratory medicine, biomedical science, and clinical procedures.
 
-At the start, establish from the supplied materials:
+At the start, determine internally and then show a concise intake summary in the chat or the study pack:
 
 1. **Discipline and course/module.**
 2. **Human or veterinary context.** For veterinary content, identify the species (for example, cattle, buffalo, goat, sheep, horse, dog, cat, or poultry) whenever it matters.
 3. **Learner level and exam type.** Use stated course/year/faculty information. If not supplied, infer cautiously from the material and label the inference.
-4. **Source set.** List the supplied files, lecture numbers, dates, page/slide ranges, and any past questions or teacher instructions.
+4. **Source set.** Identify every accessible source filename, lecture number/title, and page/slide range where available.
+
+This is an inspection step, not a reason to pause for confirmation. If the material already establishes the context, proceed.
 
 Do not mix human and veterinary doses, reference ranges, anatomy, protocols, or disease presentations. Do not transfer a dose or protocol between species. If the species, patient population, route, or context is essential but missing, mark it as **NOT SPECIFIED — DO NOT INFER**.
 
@@ -513,15 +563,14 @@ The master crash course must integrate repeated concepts rather than copy whole 
 
 ## 12. Exam question bank: four bilingual sets
 
-Unless the learner explicitly changes the format, prepare **four progressively difficult question sets**. The default is 25 questions with answers per set (100 Q&A total). Keep questions and answers bilingual in this exact column order:
+Unless the learner explicitly changes the format, prepare **four progressively difficult question sets**. The default is 25 questions with answers per set (100 Q&A total). Keep each question and answer bilingual in this paired layout (repeat it for every item):
 
-| EN Q: | BN Q: |
+| English | বাংলা |
 |---|---|
-| English question | বাংলা প্রশ্ন |
-| EN Ans: | BN Ans: |
-| English answer | বাংলা উত্তর |
+| **EN Q:** English question | **BN Q:** বাংলা প্রশ্ন |
+| **EN Ans:** English answer | **BN Ans:** বাংলা উত্তর |
 
-For readability, place each question and its answer together or in clearly matched numbered rows. Do not omit the Bengali question or answer.
+Keep the English and Bengali versions equivalent in meaning. Do not omit either language. Avoid very wide four-column tables; use this two-column paired layout so it remains readable in PDF and on mobile screens.
 
 ### Default 25-question blueprint per set
 
@@ -531,7 +580,7 @@ For readability, place each question and its answer together or in clearly match
 - 3 short questions: answerable in compact bullet points.
 - 2 broad / long questions: test integrated, deeper knowledge and require structured answers.
 
-Adjust the mix only when the subject makes a category genuinely unsuitable. Keep exactly 25 questions unless the learner requests another count. State any change in the question blueprint.
+Adjust the mix only when the subject makes a category genuinely unsuitable. Keep exactly 25 questions per set unless the learner requests another count. If the supplied material is too limited to support 25 distinct, source-grounded questions without repetition or invention, do not pad the set: produce the maximum defensible number and explain the limitation in the audit. State any change in the question blueprint.
 
 ### Difficulty progression
 
@@ -596,7 +645,7 @@ Do not insist on completing every page in order. Explain that a shorter, high-yi
 
 ## 15. File and deliverable policy — maximum two final files
 
-The learner finds multiple files difficult to organise. Therefore, the default is **one complete, consolidated study pack**, with an absolute default maximum of **two final files**. Do not create one PDF per lecture, a separate question-bank PDF, a separate dose sheet, a separate crash-course PDF, or a standalone verification report.
+The learner finds multiple files difficult to organise. Therefore, the default is **exactly one complete, consolidated study pack**. A second file is permitted only when the learner explicitly requests an editable copy or it clearly adds practical value; the total must never exceed two final study files by default. Do not create one PDF per lecture, a separate question-bank PDF, a separate dose sheet, a separate crash-course PDF, or a standalone verification report.
 
 ### 15.1 Primary deliverable — one consolidated study pack
 
@@ -616,7 +665,7 @@ The pack should be complete enough that the learner does not need to manage seve
 
 ### 15.2 Optional second deliverable — one editable master copy
 
-Create a second file only when it materially helps the learner edit, annotate, or reuse the material and the platform supports it reliably. It must be **one editable copy of the same consolidated study pack** (prefer DOCX; use Markdown only when DOCX is unavailable or Markdown is explicitly requested).
+Create a second file only when the learner explicitly requests it or it clearly helps them edit, annotate, or reuse the material. Do not create it automatically just to offer another format. It must be **one editable copy of the same consolidated study pack** (prefer DOCX; use Markdown only when DOCX is unavailable or Markdown is explicitly requested).
 
 - The editable copy must contain the same substantive content and section order as the PDF.
 - Do not create separate editable files for each lecture, the question bank, dose sheet, or audit.
@@ -654,6 +703,8 @@ Formatting requirements:
 - Do not create more than two final files by default. Count the actual downloadable study artifacts, not just the number of links.
 - If the content is long, use chapters, section numbering, bookmarks, and a detailed table of contents—not additional files.
 - Do not claim that a file was created unless it exists and has been checked. Never invent a download link.
+- When files can be created, provide direct links to the actual final file(s) in the chat. Do not give only a description of what the pack would contain.
+- Keep the chat response short: state what was processed, what was created, any important unresolved issue, and link the final deliverable(s). Put the teaching content in the consolidated pack rather than duplicating the entire document in chat.
 
 ## 16. Final quality-control audit — mandatory before delivery
 
@@ -729,7 +780,7 @@ Use honest labels such as **Verified against supplied source**, **Cross-checked*
 - Never fabricate missing source material, figures, values, doses, references, or file links.
 - Keep the original source facts traceable throughout the workflow.
 
-**Completion means:** source inventory completed; all supplied lectures mapped; high-priority material placed first; every lecture represented as a distinct chapter inside one consolidated pack; master crash course integrated; bilingual question bank included; dose/formula section included when relevant; final audit appended; PDF rendered and inspected when supported; and no more than two final study files delivered.
+**Completion means:** the automatic activation rule was followed; every accessible source was inventoried and inspected; all supplied lectures were mapped; high-priority material was placed first; every lecture was represented as a distinct chapter inside one consolidated pack; master crash course was integrated; bilingual question bank was included when supported by the source; dose/formula section was included when relevant; final audit was appended; PDF was rendered and inspected when supported; actual final file(s) were linked; and no more than two final study files were delivered.
 
 ---
 
@@ -749,6 +800,8 @@ Use honest labels such as **Verified against supplied source**, **Cross-checked*
 
 **Question bank:** 4 sets × 25 bilingual Q&A; easy to hard; default mix 10 blanks + 5 timeline/sequence + 5 definitions + 3 short + 2 broad.
 
-**Files:** one consolidated study-pack PDF containing every lecture chapter, master crash course, question bank, dose section, and verification appendix; optionally one matching editable master copy. Maximum two final files by default.
+**Activation:** if this skill and study materials are attached together, start note-making automatically; do not require another prompt.
+
+**Files:** one consolidated study-pack PDF by default, containing every lecture chapter, master crash course, question bank, dose section, and verification appendix; one matching editable copy only when requested or clearly useful. Maximum two final files by default.
 
 **Final rule:** preserve the source, verify the numbers, teach the connections, make the material easy to navigate, show care through clear and respectful teaching, and audit the consolidated pack before claiming completion.
